@@ -1,0 +1,307 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<title>Prompt generator</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=Literata:opsz,wght@7..72,600&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#ffffff}
+a{color:#1d4ed8}a:hover{color:#1e40af}
+button,textarea{font-family:inherit}
+textarea:focus,button:focus-visible{outline:2px solid #1d4ed8;outline-offset:2px}
+</style>
+</helmet>
+<div style="min-height: 900px; background: #ffffff; color: #0f1720; font-family: Inter, system-ui, sans-serif; font-size: 16px; line-height: 1.55;">
+  <header style="border-bottom: 1px solid #e3e7ec;">
+    <div style="max-width: 1160px; margin: 0 auto; padding: 14px 24px; display: flex; align-items: center; gap: 16px; flex-wrap: wrap;">
+      <div style="display: flex; align-items: center; gap: 10px; flex-grow: 1;">
+        <span aria-hidden="true" style="width: 32px; height: 32px; background: #1d4ed8; color: #ffffff; font-family: Literata, Georgia, serif; font-weight: 600; font-size: 19px; display: flex; align-items: center; justify-content: center;">e.</span>
+        <span style="font-weight: 600; font-size: 15px;">prompt<span style="color: #1d4ed8;">.evilgenius.id</span></span>
+      </div>
+      <div role="group" aria-label="Bahasa" style="display: flex; border: 1px solid #e3e7ec; border-radius: 2px;">
+        <button type="button" onClick="{{ setID }}" style="{{ idStyle }}">ID</button>
+        <button type="button" onClick="{{ setEN }}" style="{{ enStyle }}">EN</button>
+      </div>
+      <button type="button" style="height: 40px; padding: 0 16px; background: #ffffff; color: #0f1720; border: 1px solid #e3e7ec; border-radius: 2px; font-size: 14px; font-weight: 500; display: flex; align-items: center; gap: 8px; cursor: pointer;">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="8" r="4"></circle><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"></path></svg>
+        Masuk dengan Google
+      </button>
+    </div>
+  </header>
+
+  <main style="max-width: 1160px; margin: 0 auto; padding: 40px 24px 88px; display: flex; flex-wrap: wrap; gap: 56px;">
+    <section aria-label="Buat prompt" style="flex: 1 1 380px; min-width: 0; display: flex; flex-direction: column; gap: 32px;">
+      <div style="display: flex; flex-direction: column; gap: 8px;">
+        <h1 style="margin: 0; font-family: Literata, Georgia, serif; font-weight: 600; font-size: 36px; line-height: 1.15; letter-spacing: -0.01em;">Prompt generator gratis: tulis permintaan kasar, dapat prompt siap pakai</h1>
+        <p style="margin: 0; color: #2f3a46;">Untuk Gemini, ChatGPT dan Claude. Gratis, tanpa daftar.</p>
+      </div>
+
+      <div style="display: flex; flex-direction: column;">
+        <p style="margin: 0 0 8px; font-size: 13px; font-weight: 600; letter-spacing: 0.08em; color: #5b6672;">1 · KAMU MAU MEMBUAT APA?</p>
+        <div role="radiogroup" aria-label="Pilih hasil" style="display: flex; flex-direction: column; border-top: 1px solid #e3e7ec;">
+          <sc-for list="{{ outputs }}" as="o" hint-placeholder-count="5">
+            <button type="button" role="radio" aria-checked="{{ o.checked }}" onClick="{{ o.pick }}" style="{{ o.rowStyle }}">
+              <span style="display: flex; flex-direction: column; align-items: flex-start; gap: 2px;">
+                <span style="font-weight: 500;">{{ o.name }}</span>
+                <span style="font-size: 13px; color: #5b6672;">{{ o.who }}</span>
+              </span>
+              <span aria-hidden="true" style="{{ o.dotStyle }}"></span>
+            </button>
+          </sc-for>
+        </div>
+      </div>
+
+      <div style="display: flex; flex-direction: column; gap: 8px;">
+        <label for="ask" style="font-size: 13px; font-weight: 600; letter-spacing: 0.08em; color: #5b6672;">2 · TULIS PERMINTAANMU, SEKASAR APA PUN</label>
+        <textarea id="ask" rows="3" style="width: 100%; box-sizing: border-box; padding: 12px 14px; border: 1px solid #e3e7ec; border-radius: 6px; background: #ffffff; color: #0f1720; font-size: 16px; line-height: 1.5; resize: vertical;">{{ cur.ask }}</textarea>
+      </div>
+
+      <div style="display: flex; flex-direction: column;">
+        <p style="margin: 0 0 4px; font-size: 13px; font-weight: 600; letter-spacing: 0.08em; color: #5b6672;">3 · BIAR LEBIH TEPAT (BOLEH DILEWATI)</p>
+        <sc-for list="{{ cur.qs }}" as="q" hint-placeholder-count="3">
+          <div style="display: flex; gap: 16px; padding: 14px 0; border-bottom: 1px solid #e3e7ec; align-items: baseline;">
+            <span style="font-weight: 600; color: #1d4ed8; font-variant-numeric: tabular-nums;">{{ q.n }}</span>
+            <div style="display: flex; flex-direction: column; gap: 8px; flex-grow: 1;">
+              <span>{{ q.text }}</span>
+              <div style="display: flex; gap: 8px; flex-wrap: wrap;">
+                <sc-for list="{{ q.opts }}" as="c" hint-placeholder-count="3">
+                  <span style="{{ c.style }}">{{ c.label }}</span>
+                </sc-for>
+              </div>
+            </div>
+          </div>
+        </sc-for>
+      </div>
+
+      <div style="display: flex; align-items: center; gap: 16px; flex-wrap: wrap;">
+        <button type="button" style="height: 48px; padding: 0 24px; background: #1d4ed8; color: #ffffff; border: 0; border-radius: 2px; font-size: 16px; font-weight: 600; cursor: pointer;">Buat prompt</button>
+        <span style="font-size: 13px; color: #5b6672;">Profil: Guru SMP · IPS · Bahasa Indonesia · <a href="#profil">Ubah</a></span>
+      </div>
+    </section>
+
+    <section aria-label="Prompt jadi" style="flex: 999 1 520px; min-width: 0; display: flex; flex-direction: column; border-top: 2px solid #0f1720;">
+      <div style="display: flex; align-items: center; gap: 12px; padding: 16px 0; border-bottom: 1px solid #e3e7ec; flex-wrap: wrap;">
+        <h2 style="margin: 0; font-family: Literata, Georgia, serif; font-weight: 600; font-size: 26px; line-height: 1.2; flex-grow: 1;">Prompt jadi</h2>
+        <div role="tablist" aria-label="Versi" style="display: flex; border: 1px solid #e3e7ec; border-radius: 2px;">
+          <sc-for list="{{ variants }}" as="v" hint-placeholder-count="3">
+            <button type="button" role="tab" aria-selected="{{ v.on }}" onClick="{{ v.pick }}" style="{{ v.style }}">{{ v.label }}</button>
+          </sc-for>
+        </div>
+      </div>
+      <div style="display: flex; align-items: center; gap: 20px; padding: 10px 0; border-bottom: 1px solid #e3e7ec; flex-wrap: wrap; font-size: 14px;">
+        <span style="color: #5b6672; font-variant-numeric: tabular-nums; flex-grow: 1;">{{ wordsNow }} kata · cek 5/5 lolos</span>
+        <label style="display: flex; align-items: center; gap: 8px; cursor: pointer; min-height: 44px;"><input type="checkbox" checked="{{ showWhy }}" onChange="{{ toggleWhy }}" style="width: 18px; height: 18px; accent-color: #1d4ed8;"> Kenapa begini?</label>
+        <label style="display: flex; align-items: center; gap: 8px; cursor: pointer; min-height: 44px;"><input type="checkbox" checked="{{ showBefore }}" onChange="{{ toggleBefore }}" style="width: 18px; height: 18px; accent-color: #1d4ed8;"> Bandingkan dengan aslinya</label>
+      </div>
+      <sc-if value="{{ showBefore }}" hint-placeholder-val="{{ false }}">
+        <div style="display: flex; gap: 24px; padding: 18px 0; border-bottom: 1px solid #e3e7ec; flex-wrap: wrap; background: #f1f4f8;">
+          <span style="width: 120px; flex-shrink: 0; padding-left: 12px; font-size: 13px; font-weight: 600; letter-spacing: 0.08em; color: #5b6672;">ASLINYA</span>
+          <p style="margin: 0; flex: 1 1 320px; color: #5b6672; text-decoration: line-through;">{{ cur.ask }}</p>
+        </div>
+      </sc-if>
+      <sc-for list="{{ blocks }}" as="b" hint-placeholder-count="4">
+        <div style="display: flex; gap: 24px; padding: 18px 0; border-bottom: 1px solid #e3e7ec; flex-wrap: wrap;">
+          <span style="width: 120px; flex-shrink: 0; font-size: 13px; font-weight: 600; letter-spacing: 0.08em; color: #1d4ed8;">{{ b.label }}</span>
+          <div style="flex: 1 1 320px; display: flex; flex-direction: column; gap: 6px;">
+            <p style="margin: 0; color: #2f3a46; white-space: pre-line;">{{ b.text }}</p>
+            <sc-if value="{{ showWhy }}" hint-placeholder-val="{{ false }}">
+              <p style="margin: 0; font-size: 13px; color: #5b6672;">Kenapa: {{ b.why }}</p>
+            </sc-if>
+          </div>
+        </div>
+      </sc-for>
+
+      <div style="display: flex; flex-direction: column; gap: 10px; padding: 18px 0; border-bottom: 1px solid #e3e7ec;">
+        <label for="refine" style="font-size: 13px; font-weight: 600; letter-spacing: 0.08em; color: #5b6672;">BELUM PAS? PERBAIKI</label>
+        <div style="display: flex; gap: 8px; flex-wrap: wrap;">
+          <button type="button" style="height: 36px; padding: 0 14px; border-radius: 999px; border: 1px solid #e3e7ec; background: #ffffff; color: #2f3a46; font-size: 14px; cursor: pointer;">Lebih singkat</button>
+          <button type="button" style="height: 36px; padding: 0 14px; border-radius: 999px; border: 1px solid #e3e7ec; background: #ffffff; color: #2f3a46; font-size: 14px; cursor: pointer;">Tambah contoh</button>
+          <button type="button" style="height: 36px; padding: 0 14px; border-radius: 999px; border: 1px solid #e3e7ec; background: #ffffff; color: #2f3a46; font-size: 14px; cursor: pointer;">Nada lebih formal</button>
+          <button type="button" style="height: 36px; padding: 0 14px; border-radius: 999px; border: 1px solid #e3e7ec; background: #ffffff; color: #2f3a46; font-size: 14px; cursor: pointer;">Ke bahasa Inggris</button>
+        </div>
+        <div style="display: flex; gap: 8px;">
+          <input id="refine" type="text" placeholder="Atau tulis sendiri, misalnya: skala 1–5" style="flex-grow: 1; min-width: 0; height: 44px; box-sizing: border-box; padding: 0 14px; border: 1px solid #e3e7ec; border-radius: 6px; font-size: 15px; font-family: inherit; color: #0f1720;">
+          <button type="button" style="height: 44px; padding: 0 18px; background: #ffffff; color: #1d4ed8; border: 1px solid #1d4ed8; border-radius: 2px; font-size: 15px; font-weight: 600; cursor: pointer;">Perbaiki</button>
+        </div>
+      </div>
+
+      <div style="display: flex; align-items: center; gap: 12px; padding: 20px 0; flex-wrap: wrap;">
+        <button type="button" onClick="{{ copy }}" style="height: 48px; padding: 0 24px; background: #0f1720; color: #ffffff; border: 0; border-radius: 2px; font-size: 16px; font-weight: 600; display: flex; align-items: center; gap: 10px; cursor: pointer;">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="9" y="9" width="11" height="11"></rect><path d="M5 15V4h11"></path></svg>
+          {{ copyLabel }}
+        </button>
+        <button type="button" onClick="{{ save }}" style="height: 48px; padding: 0 18px; background: #ffffff; color: #0f1720; border: 1px solid #e3e7ec; border-radius: 2px; font-size: 16px; font-weight: 500; display: flex; align-items: center; gap: 8px; cursor: pointer;">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M6 3h12v18l-6-4-6 4z"></path></svg>
+          {{ saveLabel }}
+        </button>
+        <span style="font-size: 14px; color: #5b6672;">Uji langsung di <a href="https://gemini.google.com">Gemini</a> · <a href="https://chatgpt.com">ChatGPT</a> · <a href="https://claude.ai/new">Claude</a></span>
+      </div>
+
+      <div style="display: flex; flex-direction: column; padding-top: 24px;">
+        <div style="display: flex; align-items: baseline; padding-bottom: 8px; border-bottom: 2px solid #0f1720;">
+          <h3 style="margin: 0; flex-grow: 1; font-size: 13px; font-weight: 600; letter-spacing: 0.08em;">RIWAYAT</h3>
+          <a href="#riwayat" style="font-size: 14px;">Lihat semua</a>
+        </div>
+        <sc-for list="{{ history }}" as="h" hint-placeholder-count="3">
+          <div style="display: flex; gap: 16px; padding: 12px 0; border-bottom: 1px solid #e3e7ec; font-size: 14px; align-items: baseline;">
+            <span style="flex-grow: 1; color: #0f1720;">{{ h.title }}</span>
+            <span style="color: #5b6672;">{{ h.kind }}</span>
+            <span style="color: #5b6672; font-variant-numeric: tabular-nums; width: 64px; text-align: right;">{{ h.when }}</span>
+          </div>
+        </sc-for>
+      </div>
+    </section>
+  </main>
+
+  <div style="border-top: 1px solid #e3e7ec; background: #ffffff;">
+    <article style="max-width: 680px; margin: 0 auto; padding: 56px 24px 88px; display: flex; flex-direction: column; gap: 56px;">
+
+      <section aria-labelledby="apa" style="display: flex; flex-direction: column; gap: 12px;">
+        <h2 id="apa" style="margin: 0; font-family: Literata, Georgia, serif; font-weight: 600; font-size: 26px; line-height: 1.2;">Apa itu prompt generator?</h2>
+        <p style="margin: 0; color: #2f3a46;">Prompt generator mengubah permintaan singkat menjadi prompt lengkap untuk AI. Prompt lengkap berisi empat bagian: peran, data yang perlu diisi, format hasil dan aturan. Dengan empat bagian ini, Gemini, ChatGPT atau Claude memberi jawaban yang lebih tepat dan bisa langsung dipakai.</p>
+      </section>
+
+      <section aria-labelledby="cara" style="display: flex; flex-direction: column; gap: 12px;">
+        <h2 id="cara" style="margin: 0; font-family: Literata, Georgia, serif; font-weight: 600; font-size: 26px; line-height: 1.2;">Cara pakai prompt generator ini</h2>
+        <ol style="margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; border-top: 1px solid #e3e7ec;">
+          <li style="display: flex; gap: 16px; padding: 12px 0; border-bottom: 1px solid #e3e7ec;"><span style="font-weight: 600; color: #1d4ed8; font-variant-numeric: tabular-nums;">1</span><span>Pilih hasil yang kamu butuhkan, misalnya rubrik penilaian.</span></li>
+          <li style="display: flex; gap: 16px; padding: 12px 0; border-bottom: 1px solid #e3e7ec;"><span style="font-weight: 600; color: #1d4ed8; font-variant-numeric: tabular-nums;">2</span><span>Tulis permintaanmu dalam satu kalimat.</span></li>
+          <li style="display: flex; gap: 16px; padding: 12px 0; border-bottom: 1px solid #e3e7ec;"><span style="font-weight: 600; color: #1d4ed8; font-variant-numeric: tabular-nums;">3</span><span>Jawab paling banyak 3 pertanyaan, atau lewati.</span></li>
+          <li style="display: flex; gap: 16px; padding: 12px 0; border-bottom: 1px solid #e3e7ec;"><span style="font-weight: 600; color: #1d4ed8; font-variant-numeric: tabular-nums;">4</span><span>Salin prompt, lalu tempel ke Gemini, ChatGPT atau Claude.</span></li>
+        </ol>
+      </section>
+
+      <section aria-labelledby="contoh" style="display: flex; flex-direction: column; gap: 12px;">
+        <h2 id="contoh" style="margin: 0; font-family: Literata, Georgia, serif; font-weight: 600; font-size: 26px; line-height: 1.2;">Contoh: prompt untuk membuat rubrik penilaian</h2>
+        <div style="display: flex; flex-direction: column; border-top: 2px solid #0f1720;">
+          <div style="display: flex; gap: 24px; padding: 14px 0; border-bottom: 1px solid #e3e7ec; flex-wrap: wrap;">
+            <span style="width: 96px; font-size: 13px; font-weight: 600; letter-spacing: 0.08em; color: #5b6672;">SEBELUM</span>
+            <p style="margin: 0; flex: 1 1 300px; color: #5b6672;">buat rubrik presentasi kelas 8</p>
+          </div>
+          <div style="display: flex; gap: 24px; padding: 14px 0; border-bottom: 1px solid #e3e7ec; flex-wrap: wrap;">
+            <span style="width: 96px; font-size: 13px; font-weight: 600; letter-spacing: 0.08em; color: #1d4ed8;">SESUDAH</span>
+            <p style="margin: 0; flex: 1 1 300px; color: #2f3a46;">Kamu guru IPS SMP yang berpengalaman menyusun rubrik penilaian kinerja. Buat rubrik presentasi kelompok kelas 8 dengan 4 kriteria dan skala 1–4, dalam tabel. Tiap sel satu kalimat yang bisa diamati. Tutup dengan konversi ke nilai 0–100. Bahasa sederhana, maksimal 200 kata.</p>
+          </div>
+        </div>
+      </section>
+
+      <section aria-labelledby="siapa" style="display: flex; flex-direction: column; gap: 12px;">
+        <h2 id="siapa" style="margin: 0; font-family: Literata, Georgia, serif; font-weight: 600; font-size: 26px; line-height: 1.2;">Untuk siapa?</h2>
+        <div style="display: flex; flex-direction: column; border-top: 1px solid #e3e7ec;">
+          <a href="#rubrik-penilaian" style="display: flex; gap: 16px; padding: 12px 0; border-bottom: 1px solid #e3e7ec; color: #0f1720; text-decoration: none;"><span style="width: 120px; color: #5b6672;">Guru</span><span style="flex-grow: 1; font-weight: 500;">Generator rubrik penilaian</span><span aria-hidden="true" style="color: #1d4ed8;">→</span></a>
+          <a href="#notulen-rapat" style="display: flex; gap: 16px; padding: 12px 0; border-bottom: 1px solid #e3e7ec; color: #0f1720; text-decoration: none;"><span style="width: 120px; color: #5b6672;">Manager</span><span style="flex-grow: 1; font-weight: 500;">Prompt notulen rapat</span><span aria-hidden="true" style="color: #1d4ed8;">→</span></a>
+          <a href="#prd" style="display: flex; gap: 16px; padding: 12px 0; border-bottom: 1px solid #e3e7ec; color: #0f1720; text-decoration: none;"><span style="width: 120px; color: #5b6672;">Product manager</span><span style="flex-grow: 1; font-weight: 500;">Prompt PRD dan user story</span><span aria-hidden="true" style="color: #1d4ed8;">→</span></a>
+          <a href="#code-review" style="display: flex; gap: 16px; padding: 12px 0; border-bottom: 1px solid #e3e7ec; color: #0f1720; text-decoration: none;"><span style="width: 120px; color: #5b6672;">Engineer</span><span style="flex-grow: 1; font-weight: 500;">Prompt code review</span><span aria-hidden="true" style="color: #1d4ed8;">→</span></a>
+          <a href="#caption" style="display: flex; gap: 16px; padding: 12px 0; border-bottom: 1px solid #e3e7ec; color: #0f1720; text-decoration: none;"><span style="width: 120px; color: #5b6672;">Marketer</span><span style="flex-grow: 1; font-weight: 500;">Prompt caption dan copywriting</span><span aria-hidden="true" style="color: #1d4ed8;">→</span></a>
+        </div>
+      </section>
+
+      <section aria-labelledby="faq" style="display: flex; flex-direction: column; gap: 4px;">
+        <h2 id="faq" style="margin: 0 0 8px; font-family: Literata, Georgia, serif; font-weight: 600; font-size: 26px; line-height: 1.2;">Pertanyaan umum</h2>
+        <details style="border-top: 1px solid #e3e7ec; padding: 14px 0;" open><summary style="font-weight: 500; cursor: pointer;">Apakah prompt generator ini gratis?</summary><p style="margin: 8px 0 0; color: #2f3a46;">Ya. Kamu bisa langsung pakai tanpa daftar. Masuk dengan Google hanya untuk menyimpan riwayat.</p></details>
+        <details style="border-top: 1px solid #e3e7ec; padding: 14px 0;"><summary style="font-weight: 500; cursor: pointer;">Bisa dipakai untuk Gemini?</summary><p style="margin: 8px 0 0; color: #2f3a46;">Bisa. Prompt yang dihasilkan bekerja di Gemini, ChatGPT dan Claude.</p></details>
+        <details style="border-top: 1px solid #e3e7ec; padding: 14px 0;"><summary style="font-weight: 500; cursor: pointer;">Apakah permintaanku disimpan?</summary><p style="margin: 8px 0 0; color: #2f3a46;">Hanya jika kamu masuk dan menekan Simpan. Kamu bisa menghapusnya kapan saja.</p></details>
+        <details style="border-top: 1px solid #e3e7ec; border-bottom: 1px solid #e3e7ec; padding: 14px 0;"><summary style="font-weight: 500; cursor: pointer;">Apa bedanya dengan menulis prompt sendiri?</summary><p style="margin: 8px 0 0; color: #2f3a46;">Generator mengingatkan bagian yang sering lupa ditulis: peran, data, format dan aturan. Hasilnya lebih konsisten.</p></details>
+      </section>
+
+      <footer style="display: flex; gap: 16px; flex-wrap: wrap; font-size: 13px; color: #5b6672; padding-top: 24px; border-top: 1px solid #e3e7ec;">
+        <span style="flex-grow: 1;">prompt.evilgenius.id</span>
+        <a href="#en">English</a>
+        <a href="#privasi">Privasi</a>
+      </footer>
+    </article>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1280,"height":3000}}'>
+class Component extends DCLogic {
+  constructor(p){ super(p); this.state = { sel: 0, lang: 'ID', copied: false, variant: 1, why: false, before: false, saved: false }; }
+  renderVals() {
+    const chip = (on) => 'display:inline-flex;align-items:center;height:32px;padding:0 14px;border-radius:999px;font-size:14px;' + (on ? 'background:#1d4ed8;color:#ffffff;border:1px solid #1d4ed8;' : 'background:#ffffff;color:#2f3a46;border:1px solid #e3e7ec;');
+    const q = (n, text, opts, on) => ({ n, text, opts: opts.map((l, i) => ({ label: l, style: chip(i === on) })) });
+    const data = [
+      { name: 'Rubrik penilaian', who: 'Guru, dosen, TA', ask: 'buat rubrik presentasi kelas 8', words: 148,
+        qs: [q(1, 'Mata pelajaran?', ['IPS', 'IPA', 'B. Indonesia'], 0), q(2, 'Berapa kriteria?', ['3', '4', '5'], 1), q(3, 'Individu atau kelompok?', ['Individu', 'Kelompok'], 1)],
+        blocks: [
+          { label: 'PERAN', text: 'Kamu guru IPS SMP yang berpengalaman menyusun rubrik penilaian kinerja yang adil dan mudah dipakai.' },
+          { label: 'DATA', text: 'Kelas: 8\nTugas: presentasi kelompok\nKriteria: 4\nSkala: 1–4' },
+          { label: 'FORMAT', text: 'Tabel: kriteria di baris, skor 1–4 di kolom. Tiap sel satu kalimat yang bisa diamati. Tutup dengan total skor dan konversi ke nilai 0–100.' },
+          { label: 'ATURAN', text: 'Bahasa sederhana untuk siswa kelas 8. Hindari kata “baik” atau “cukup” tanpa contoh. Maksimal 200 kata.' }
+        ] },
+      { name: 'Notulen rapat', who: 'Manager, tim', ask: 'rangkum rapat tadi jadi poin + PIC', words: 112,
+        qs: [q(1, 'Panjang rapat?', ['30 mnt', '1 jam', '2 jam'], 1), q(2, 'Untuk siapa?', ['Tim', 'Atasan'], 0)],
+        blocks: [
+          { label: 'PERAN', text: 'Kamu sekretaris rapat yang menulis ringkas dan tepat.' },
+          { label: 'DATA', text: '[TEMPEL CATATAN ATAU TRANSKRIP RAPAT]' },
+          { label: 'FORMAT', text: '5 poin keputusan, lalu tabel tindak lanjut: tugas, PIC, tenggat.' },
+          { label: 'ATURAN', text: 'Tanpa opini. Tenggat ditulis sebagai tanggal. Maksimal 150 kata.' }
+        ] },
+      { name: 'PRD dan user story', who: 'Product manager', ask: 'PRD fitur notifikasi pengingat', words: 160,
+        qs: [q(1, 'Platform?', ['Web', 'Android', 'iOS'], 1), q(2, 'Tahap?', ['Ide', 'MVP', 'Skala'], 1)],
+        blocks: [
+          { label: 'PERAN', text: 'Kamu product manager senior yang menulis PRD singkat untuk tim engineering.' },
+          { label: 'DATA', text: 'Fitur: notifikasi pengingat\nPlatform: Android\nTahap: MVP' },
+          { label: 'FORMAT', text: 'Masalah, tujuan + metrik, 5 user story (Sebagai… saya ingin… agar…), di luar cakupan, risiko.' },
+          { label: 'ATURAN', text: 'Tiap user story punya kriteria terima. Maksimal 1 halaman.' }
+        ] },
+      { name: 'Code review', who: 'Engineer', ask: 'kenapa query ini lambat', words: 120,
+        qs: [q(1, 'Bahasa?', ['SQL', 'Python', 'JS'], 0), q(2, 'Fokus?', ['Kecepatan', 'Keamanan', 'Bersih'], 0)],
+        blocks: [
+          { label: 'PERAN', text: 'Kamu engineer senior yang me-review kode dengan teliti.' },
+          { label: 'DATA', text: '[TEMPEL KODE]\nFokus: kecepatan' },
+          { label: 'FORMAT', text: 'Daftar masalah urut dampak: baris, sebab, perbaikan. Lalu kode yang sudah diperbaiki.' },
+          { label: 'ATURAN', text: 'Jangan menebak skema tabel; tanya jika kurang. Sebut cara mengukur hasilnya.' }
+        ] },
+      { name: 'Caption dan copywriting', who: 'Marketer', ask: 'caption IG promo diskon akhir tahun', words: 104,
+        qs: [q(1, 'Platform?', ['Instagram', 'TikTok', 'LinkedIn'], 0), q(2, 'Nada?', ['Santai', 'Formal'], 0)],
+        blocks: [
+          { label: 'PERAN', text: 'Kamu copywriter yang paham suara brand dan pembaca Instagram.' },
+          { label: 'DATA', text: 'Produk: [NAMA PRODUK]\nDiskon: [ANGKA]%\nBatas: [TANGGAL]' },
+          { label: 'FORMAT', text: '3 versi caption, tiap versi kalimat pembuka, isi, ajakan dan 5 hashtag.' },
+          { label: 'ATURAN', text: 'Maksimal 60 kata per versi. Angka diskon di kalimat pertama.' }
+        ] }
+    ];
+    const sel = this.state.sel;
+    const whys = ['Peran memberi model sudut pandang dan standar kerja.', 'Data konkret mencegah model mengarang angka atau konteks.', 'Format menentukan bentuk hasil, jadi bisa langsung dipakai.', 'Aturan menutup kebiasaan buruk model: kabur, panjang, generik.'];
+    const v = this.state.variant;
+    const base = data[sel].blocks.map((b, i) => ({ ...b, why: whys[i] }));
+    const blocks = v === 0 ? base.filter((b) => b.label !== 'ATURAN') : base;
+    const vlabels = ['Ringkas', 'Standar', 'Detail'];
+    const vstyle = (on) => 'height:36px;padding:0 12px;border:0;font-size:14px;font-weight:600;cursor:pointer;' + (on ? 'background:#1d4ed8;color:#ffffff;' : 'background:#ffffff;color:#5b6672;');
+    const seg = (on) => 'height:40px;min-width:44px;padding:0 12px;border:0;font-size:14px;font-weight:600;cursor:pointer;' + (on ? 'background:#0f1720;color:#ffffff;' : 'background:#ffffff;color:#5b6672;');
+    return {
+      cur: data[sel],
+      blocks,
+      wordsNow: [Math.round(data[sel].words * 0.6), data[sel].words, Math.round(data[sel].words * 1.5)][v],
+      variants: vlabels.map((l, i) => ({ label: l, on: i === v ? 'true' : 'false', style: vstyle(i === v), pick: () => this.setState({ variant: i }) })),
+      showWhy: this.state.why, toggleWhy: () => this.setState({ why: !this.state.why }),
+      showBefore: this.state.before, toggleBefore: () => this.setState({ before: !this.state.before }),
+      save: () => this.setState({ saved: true }),
+      saveLabel: this.state.saved ? 'Tersimpan' : 'Simpan',
+      history: [
+        { title: 'Rubrik diskusi kelompok kelas 7', kind: 'Rubrik', when: 'kemarin' },
+        { title: 'Notulen rapat guru mingguan', kind: 'Notulen', when: '3 hari' },
+        { title: 'Caption open house sekolah', kind: 'Caption', when: '1 mgg' }
+      ],
+      outputs: data.map((d, i) => ({
+        name: d.name, who: d.who, checked: i === sel ? 'true' : 'false',
+        pick: () => this.setState({ sel: i, copied: false }),
+        rowStyle: 'display:flex;justify-content:space-between;align-items:center;gap:16px;min-height:56px;padding:10px 4px;background:' + (i === sel ? '#f1f4f8' : '#ffffff') + ';border:0;border-bottom:1px solid #e3e7ec;color:#0f1720;font-size:16px;text-align:left;cursor:pointer;',
+        dotStyle: 'width:14px;height:14px;border-radius:999px;flex-shrink:0;' + (i === sel ? 'background:#1d4ed8;border:3px solid #dbe6fd;' : 'border:1px solid #5b6672;')
+      })),
+      idStyle: seg(this.state.lang === 'ID'), enStyle: seg(this.state.lang === 'EN'),
+      setID: () => this.setState({ lang: 'ID' }), setEN: () => this.setState({ lang: 'EN' }),
+      copy: () => this.setState({ copied: true }),
+      copyLabel: this.state.copied ? 'Tersalin' : 'Salin prompt'
+    };
+  }
+}
+</script>
+</body>
+</html>

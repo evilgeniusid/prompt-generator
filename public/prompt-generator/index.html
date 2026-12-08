@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Prompt Generator Gratis untuk Gemini, ChatGPT dan Claude | Bahasa Indonesia</title>
+<meta name="description" content="Prompt generator gratis: pilih hasil seperti rubrik penilaian, notulen rapat atau PRD, tulis permintaan kasar, dapat prompt lengkap berisi peran, data, format dan aturan untuk Gemini, ChatGPT dan Claude.">
+<link rel="canonical" href="https://evilgenius.id/prompt-generator/">
+<meta property="og:url" content="https://evilgenius.id/prompt-generator/">
+<meta name="theme-color" content="#1d4ed8">
+<link rel="manifest" href="/prompt-generator/manifest.webmanifest">
+<link rel="icon" href="/prompt-generator/icon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Literata:opsz,wght@7..72,600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/prompt-generator/style.css">
+</head>
+<body>
+<header class="top">
+  <div class="top-in">
+    <a class="brand" href="/" aria-label="evilgenius.id"><span class="mark" aria-hidden="true">e.</span><span class="brand-t">evilgenius<span>.id</span></span></a>
+    <div class="lang" role="group" aria-label="Bahasa / Language">
+      <button type="button" data-lang="id" aria-pressed="true">ID</button>
+      <button type="button" data-lang="en" aria-pressed="false">EN</button>
+    </div>
+  </div>
+</header>
+
+<main id="tool" class="layout">
+  <section class="left" aria-label="Buat prompt" id="left">
+    <div class="intro">
+      <h1 id="h1">Prompt generator gratis: tulis permintaan kasar, dapat prompt siap pakai</h1>
+      <p class="sub" id="sub">Untuk Gemini, ChatGPT dan Claude. Gratis, tanpa daftar.</p>
+    </div>
+
+    <div class="blk">
+      <p class="lab" id="l1"></p>
+      <div class="rows" role="radiogroup" aria-labelledby="l1" id="outputs"></div>
+    </div>
+
+    <div class="blk">
+      <label class="lab" for="ask" id="l2"></label>
+      <textarea id="ask" rows="3" maxlength="2000"></textarea>
+    </div>
+
+    <div class="blk">
+      <p class="lab" id="l3"></p>
+      <p class="qhint" id="qhint"></p>
+      <ol class="qs" id="qs"></ol>
+      <button type="button" id="clarify" class="btn2"></button>
+    </div>
+
+    <div class="go">
+      <div id="status" class="status" role="status" aria-live="polite"></div>
+      <div id="error" class="error" role="alert" hidden></div>
+      <button type="button" id="gen" class="btn"></button>
+    </div>
+  </section>
+
+  <section class="right" aria-labelledby="rh" id="right">
+    <div class="mbar">
+      <button type="button" id="mback" class="mback" aria-label="Kembali"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
+      <span class="mname" id="mname"></span>
+      <span class="mlang" id="mlang"></span>
+    </div>
+    <p class="mfrom" id="mfrom"></p>
+    <div class="rhead"><h2 id="rh" tabindex="-1">Prompt jadi</h2></div>
+    <p class="empty" id="empty"></p>
+    <div id="res" hidden>
+      <div class="meta">
+        <span class="count" id="count"></span>
+        <label class="tg"><input type="checkbox" id="tWhy"><span id="tWhyL"></span></label>
+        <label class="tg"><input type="checkbox" id="tCmp"><span id="tCmpL"></span></label>
+      </div>
+      <div class="cmp" id="cmp" hidden><span class="bl-l" id="cmpL"></span><p id="cmpT"></p></div>
+      <div class="blocks" id="blocks"></div>
+      <p class="try-m" id="tryM"></p>
+      <div class="acts">
+        <button type="button" id="copy" class="btn dark"></button>
+        <span class="try" id="try"></span>
+      </div>
+      <div class="rstatus" id="rstatus" role="status" aria-live="polite"></div>
+    </div>
+  </section>
+</main>
+
+  <div class="content-w"><section class="content">
+    <h2>Apa itu prompt generator?</h2>
+    <p>Prompt generator adalah alat yang mengubah permintaan singkat menjadi prompt lengkap untuk AI seperti Gemini, ChatGPT dan Claude. Prompt yang baik memuat peran, data, format hasil dan aturan. Alat ini menyusunnya untukmu, jadi jawaban AI lebih tepat sejak percobaan pertama.</p>
+
+    <h2>Cara pakai prompt generator ini</h2>
+    <ol>
+      <li>Pilih hasil yang kamu butuhkan.</li>
+      <li>Tulis permintaanmu, sekasar apa pun.</li>
+      <li>Jawab maksimal 3 pertanyaan singkat. Boleh dilewati.</li>
+      <li>Salin prompt, lalu tempel ke Gemini, ChatGPT atau Claude.</li>
+    </ol>
+
+    <h2>FAQ</h2>
+    <dl class="faq">
+      <dt>Apakah prompt generator ini gratis?</dt>
+      <dd>Ya. Gratis dan tanpa daftar. Ada batas pemakaian harian supaya layanan tetap gratis.</dd>
+      <dt>Apakah bisa dipakai untuk Gemini?</dt>
+      <dd>Bisa. Hasilnya berupa teks biasa, jadi cocok untuk Gemini, ChatGPT, Claude dan AI chat lain.</dd>
+      <dt>Apakah data saya disimpan?</dt>
+      <dd>Tidak. Prompt kamu tidak disimpan. Permintaanmu hanya dikirim ke Cloudflare Workers AI untuk menulis prompt-nya.</dd>
+      <dt>Apa bedanya dengan menulis prompt sendiri?</dt>
+      <dd>Kamu tidak perlu ingat apa saja yang harus ditulis. Alat ini menanyakan hal yang biasanya terlewat, lalu menyusun peran, data, format dan aturan.</dd>
+    </dl>
+  </section></div>
+
+<footer class="foot"><p><a href="/">evilgenius.id</a></p></footer>
+
+<div id="bar" class="bar" hidden>
+  <button type="button" id="copyM" class="btn"></button>
+  <button type="button" id="edit" class="btn ghost"></button>
+</div>
+
+<script src="/prompt-generator/app.js"></script>
+</body>
+</html>
